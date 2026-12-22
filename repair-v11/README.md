@@ -10,3 +10,5 @@ Only for the ESP32-S3 Zhengchen 1.54 TFT WiFi V1.0 tree. Install from the existi
 - The reference TienHuyIoT develop_vn stops media when leaving idle and uses PSRAM task stacks. This patch adapts those ideas to the current project's different audio architecture.
 
 Validation: 5 targeted host tests passed. Full suite: 101/103 passed, the same two preexisting unrelated board menu/flash option tests failed. No ESP-IDF 6.1 toolchain or device here; real firmware compile and wake/TTS/music hardware validation pending. Increased TTS buffer adds up to about 600–960 ms buffering when needed. Do not erase flash; flash with idf.py flash.
+
+Compiler hotfix: explicitly instantiate std::clamp<uint32_t> and cast TTS counters for printf-format portability on Xtensa.

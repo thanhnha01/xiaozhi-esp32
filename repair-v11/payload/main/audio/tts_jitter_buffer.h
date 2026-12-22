@@ -16,7 +16,7 @@ public:
     void Begin(uint32_t frame_ms) {
         Reset();
         active_ = waiting_ = true;
-        frame_ms_ = std::clamp(frame_ms, 5U, 120U);
+        frame_ms_ = std::clamp<uint32_t>(frame_ms, 5U, 120U);
         target_ms_ = kInitialMs;
     }
     void Reset() { *this = TtsJitterBuffer{}; }

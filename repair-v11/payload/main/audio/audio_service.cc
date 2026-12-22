@@ -873,7 +873,7 @@ void AudioService::BeginTtsPrebuffer(uint32_t frame_ms) {
     tts_queue_drops_ = 0;
     tts_queue_peak_ = 0;
     ESP_LOGI(TAG, "TTS buffering: target=%u ms frame=%u ms max_queue=%d",
-             tts_jitter_.TargetMs(), frame_ms, MAX_DECODE_PACKETS_IN_QUEUE);
+             static_cast<unsigned>(tts_jitter_.TargetMs()), static_cast<unsigned>(frame_ms), MAX_DECODE_PACKETS_IN_QUEUE);
     audio_queue_cv_.notify_all();
 }
 
@@ -881,8 +881,9 @@ void AudioService::EndTtsInput() {
     std::lock_guard<std::mutex> lock(audio_queue_mutex_);
     if (!tts_jitter_.Active()) return;
     ESP_LOGI(TAG, "TTS stats: rx=%u peak_queue=%u rebuffer=%u max_rx_gap_ms=%u dropped=%u target_ms=%u",
-             tts_jitter_.Received(), tts_queue_peak_, tts_jitter_.Rebuffers(),
-             tts_jitter_.MaxRxGapMs(), tts_queue_drops_, tts_jitter_.TargetMs());
+             static_cast<unsigned>(tts_jitter_.Received()), static_cast<unsigned>(tts_queue_peak_),
+             static_cast<unsigned>(tts_jitter_.Rebuffers()), static_cast<unsigned>(tts_jitter_.MaxRxGapMs()),
+             static_cast<unsigned>(tts_queue_drops_), static_cast<unsigned>(tts_jitter_.TargetMs()));
     // Tail/short answers must not wait for a full target or they can stall.
     tts_jitter_.End();
     audio_queue_cv_.notify_all();
@@ -924,7 +925,7 @@ bool AudioService::MarkPlaybackDrainedLocked() {
     if (tts_jitter_.Active()) {
         tts_jitter_.OnDrained();
         ESP_LOGI(TAG, "TTS rebuffer: count=%u target_ms=%u",
-                 tts_jitter_.Rebuffers(), tts_jitter_.TargetMs());
+                 static_cast<unsigned>(tts_jitter_.Rebuffers()), static_cast<unsigned>(tts_jitter_.TargetMs()));
     }
     return true;
 }
